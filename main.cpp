@@ -1,23 +1,27 @@
 #include <stdio.h>
 #include "symulacja.h"
 
-int main()
-{
+int main(){
     skrzyzowanie_t skrzyzowanie;
-
-    inicjalizujSkrzyzowanie(&skrzyzowanie, 5);
-
-    printf("Aktualny krok: %d\n", skrzyzowanie.aktualnyKrok);
-    if (skrzyzowanie.sygnalizacja.aktualnaFaza == FAZA_POLNOC_POLUDNIE){
-        printf("Aktualna faza: POLNOC - POLUDNIE\n");    
-    }
-    else{
-        printf("Aktualna faza: WSCHOD - ZACHOD\n"); 
-    }
+    lista_zdarzen_t lista_zdarzen;
+    inicjalizujZdarzenia(&lista_zdarzen);
     
-    printf("Pojazdy na polnocy: %d\n", skrzyzowanie.polnoc.liczbaPojazdow);
+    FILE* scenariusz = fopen("scenariusz.txt", "r");
 
-    zwolnijSkrzyzowanie(&skrzyzowanie);
-
+    
+    if(scenariusz == NULL){
+        printf("Wczytanie scenariusza nie powiodło się!");
+        zwolnijZdarzenia(&lista_zdarzen);
+        return 1;
+    }
+    if(wczytajScenariusz(scenariusz, &lista_zdarzen)){
+        printf("Wczytanie scenariusza powiodło się!");
+    }else{
+        printf("Wczytanie scenariusza nie powiodło się!");
+        zwolnijZdarzenia(&lista_zdarzen);
+        fclose(scenariusz);
+        return 1;
+    }
+    fclose(scenariusz);
     return 0;
 }

@@ -1,3 +1,5 @@
+#include<cstdio>
+
 #define SYMULACJA_H
 
 struct pojazd_t{
@@ -41,6 +43,17 @@ struct skrzyzowanie_t{
     int liczbaObsluzonych;
 };
 
+struct zdarzenie_t{
+    int krokPojawienia;
+    kierunek_t kierunek;
+};
+
+struct lista_zdarzen_t{
+    zdarzenie_t* zdarzenia;
+    int liczbaZdarzen;
+    int pojemnosc;
+};
+
 void inicjalizujKolejke(kolejka_t* kolejka);
 int dodajPojazd(kolejka_t* kolejka, pojazd_t pojazd);
 void usunPojazd(kolejka_t* kolejka);
@@ -48,3 +61,8 @@ void zwolnijKolejke(kolejka_t* kolejka);
 void inicjalizujSkrzyzowanie(skrzyzowanie_t* skrzyzowanie, int czasTrwaniaFazy);
 void zwolnijSkrzyzowanie(skrzyzowanie_t* skrzyzowanie);
 void aktualizujSygnalizacje(sygnalizacja_t* sygnalizacja);
+int dodajPojazdDoSkrzyzowania(skrzyzowanie_t* skrzyzowanie, pojazd_t pojazd, kierunek_t kierunek);
+void inicjalizujZdarzenia(lista_zdarzen_t* lista_zdarzen);
+int dodajZdarzenie(lista_zdarzen_t* lista_zdarzen, zdarzenie_t zdarzenie);
+void zwolnijZdarzenia(lista_zdarzen_t* lista_zdarzen);
+int wczytajScenariusz(FILE *scenariusz, lista_zdarzen_t* lista_zdarzen);
