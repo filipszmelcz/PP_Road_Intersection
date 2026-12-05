@@ -3,7 +3,6 @@
 #include <ncurses\curses.h>
 
 int main(){
-    initscr();
     int wynik = 0;
     skrzyzowanie_t skrzyzowanie;
     lista_zdarzen_t lista_zdarzen;
@@ -18,7 +17,12 @@ int main(){
     }
     else if(wczytajScenariusz(scenariusz, &lista_zdarzen)){
         printf("Wczytanie scenariusza powiodlo sie!\n");
-        if(uruchomSymulacje(&skrzyzowanie, &lista_zdarzen)){
+        initscr();
+        nodelay(stdscr, TRUE);
+        int wynikSymulacji = uruchomSymulacje(&skrzyzowanie, &lista_zdarzen);
+        nodelay(stdscr, FALSE);
+        endwin();
+        if(wynikSymulacji){
             printf("===========================\n");
             printf("Podsumowanie:\n");
             printf("Liczba obsluzonych pojazdow na wlocie Polnocnym: %d\n", skrzyzowanie.obsluzonePolnoc);
