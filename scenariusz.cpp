@@ -83,7 +83,7 @@ int wczytajScenariusz(FILE *scenariusz, lista_zdarzen_t* lista_zdarzen){
             } 
         }
         else if(wynikOdczytu == EOF){
-            if(feof(scenariusz)){
+            if(feof(scenariusz) && lista_zdarzen->liczbaZdarzen > 0){
                 return 1;
             }else{
                 return 0;

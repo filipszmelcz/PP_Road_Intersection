@@ -57,6 +57,11 @@ struct skrzyzowanie_t{
     pojazd_t* pojazdyNaSkrzyzowaniu;
     int liczbaPojazdowNaSkrzyzowaniu;
     int pojemnoscPojazdowNaSkrzyzowaniu;
+    int sumaCzasuOczekiwania;
+    int maksymalnaKolejkaPolnoc;
+    int maksymalnaKolejkaPoludnie;
+    int maksymalnaKolejkaWschod;
+    int maksymalnaKolejkaZachod;
 };
 
 struct zdarzenie_t{
